@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mestrado Profissional | AMEA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+:root{
+    --primary:#00234b;
+    --secondary:#00aaff;
+    --gold:#c5a059;
+}
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#f4f6f9;
+}
+
+/* HEADER */
+.header{
+    background:linear-gradient(135deg,#001a33,#003b70);
+    color:white;
+    padding:15px 20px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.header img{
+    width:60px;
+    background:white;
+    border-radius:50%;
+    padding:5px;
+}
+
+.header h1{
+    font-size:15px;
+}
+
+/* HERO */
+.hero{
+    position:relative;
+    height:55vh;
+    background:url('IMG_8958.png') center/cover no-repeat;
+}
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.overlay h2{
+    color:white;
+    border:2px solid var(--gold);
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
+
+/* INFO */
+.info{
+    text-align:center;
+    padding:20px;
+}
+
+.badge{
+    background:var(--gold);
+    padding:5px 12px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+/* FORM */
+.form-box{
+    max-width:900px;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* BOTÃO PRINCIPAL */
+.main-btn{
+    background:var(--primary);
+    border:none;
+    width:100%;
+    padding:15px;
+    color:white;
+    font-weight:bold;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.main-btn:hover{
+    background:var(--secondary);
+}
+
+/* BOTÕES */
+.btn{
+    display:block;
+    text-align:center;
+    padding:14px;
+    margin:10px auto;
+    max-width:500px;
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.whatsapp{ background:#25D366; }
+.facebook{ background:#1877F2; }
+
+.btn:hover{ opacity:0.9; }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <img src="IMG_8959.jpeg">
+    <h1>Associação dos Mentores de Excelência de Angola</h1>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="overlay">
+        <h2>Mestrado Profissional em Negócios de Rua</h2>
+    </div>
+</div>
+
+<!-- INFO -->
+<div class="info">
+    <div class="badge">Curso Internacional</div>
+    <p><strong>Data:</strong> 01 de Maio</p>
+    <p><strong>Local:</strong> Benguela - Liceu Kassanji</p>
+    <p><strong>Horário:</strong> 10 Horas</p>
+</div>
+
+<!-- FORM -->
+<div class="form-box">
+
+<iframe 
+src="https://docs.google.com/forms/d/e/1FAIpQLSdpg6Vt5ISvQRBDVUdJGqq9fI9JOeYi3pV4bL8LC4-rzbLcSw/viewform?embedded=true"
+width="100%" height="650" frameborder="0">
+</iframe>
+
+<button class="main-btn" id="btn">
+Confirmar Inscrição, Gerar PDF e Entrar no Grupo
+</button>
+
+</div>
+
+<!-- BOTÕES -->
+<a href="https://chat.whatsapp.com/FzQU9qEnz8uHLR3VTz2VMb?mode=gi_t" target="_blank" class="btn whatsapp">
+Entrar no Grupo WhatsApp
+</a>
+
+<a href="https://www.facebook.com/61580001613802/" target="_blank" class="btn facebook">
+👍 Siga a nossa página
+</a>
+
+<script>
+document.getElementById("btn").addEventListener("click", function(){
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const img = new Image();
+    img.src = "IMG_8959.jpeg";
+
+    img.onload = function(){
+
+        doc.addImage(img, "JPEG", 80, 10, 50, 50);
+
+        doc.setFont("helvetica","bold");
+        doc.setFontSize(16);
+        doc.text("COMPROVATIVO DE INSCRIÇÃO", 20, 80);
+
+        doc.setFont("helvetica","normal");
+        doc.setFontSize(12);
+
+        doc.text("Curso: Mestrado Profissional", 20, 100);
+        doc.text("Instituição: AMEA", 20, 110);
+        doc.text("Data: 01 de Maio", 20, 120);
+
+        doc.text("Apresente este documento no local do evento.", 20, 140);
+
+        doc.save("comprovativo_amea.pdf");
+
+        setTimeout(()=>{
+            window.location.href="https://chat.whatsapp.com/FzQU9qEnz8uHLR3VTz2VMb?mode=gi_t";
+        },2000);
+    }
+});
+</script>
+
+</body>
+</html>
